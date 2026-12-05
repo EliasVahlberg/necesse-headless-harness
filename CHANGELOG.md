@@ -12,25 +12,26 @@ version at handshake.
 
 ## [0.2.0]
 
-Targets Necesse 1.4.0. The first release to declare the game it targets: the jars
-were named 0.1.0 throughout while the game moved under them, which is how a
-consumer came to install a harness built for an older game.
+The first tagged release. The jar has been versioned 0.1.0 throughout development;
+it now targets Necesse 1.4.0. The 1.4.0 move itself needed one test expectation
+changed and no harness code: the world generator now puts the pinned seed's spawn
+on a different tile.
 
 ### Added
 
 - **Time is granted rather than waited for.** Game time is detached from the wall
   clock by default: a test asks for ticks and the server spends them, so a
   two-second settle is a handful of milliseconds and a suite does not pay for
-  idle waiting. `make pytest-clock` runs the same suite on the game's own clock
-  as a control.
+  idle waiting.
 - **A verb for terrain.** `tile` force-writes one terrain cell by string ID and
   reports what it replaced, so a scenario can build the ground it needs.
 - **Worlds from a pinned seed**, so every run generates the same world and a
   layout recorded in one run means the same thing in the next.
 - **`load` and `unload` for levels and regions**, with a switch for the engine's
   own sweeps, so what happens when a region is not in memory can be tested.
-- **A restart from the Python client**, so persistence is one readable test
-  instead of two runners kept in step by hand.
+- **A restart from the Python client.** `restart()` stops the server on the world
+  it is running, boots it again on the same world and reconnects the player, so
+  what a test asserts afterwards is read from disk rather than from memory.
 - **Bridges ship inside a consumer's released jar** as resources rather than as
   classes, so a mod can carry harness-aware code without failing to load for
   players who do not have the harness. One jar, tested as shipped.
@@ -58,6 +59,11 @@ consumer came to install a harness built for an older game.
   asserts nothing fails rather than passing quietly.
 - `place`, `break` and `clear` go through the engine's own placement and removal
   paths rather than writing tiles directly.
+
+### Known issues
+
+- `make scenarios` and `make persistence` reference scenario files that do not exist in this
+  repository -- only `selfcheck.txt` does. The Python suite is the working route.
 
 The generic verbs are listed in [README.md](README.md#verbs); a consumer registers
 its own on top of them, and `hello` reports whichever vocabulary is installed.
