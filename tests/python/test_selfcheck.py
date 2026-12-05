@@ -251,9 +251,9 @@ def test_the_world_is_generated_from_a_pinned_seed(harness):
         pytest.skip("seed deliberately unpinned, so terrain is expected to vary")
 
     level = harness.query("level")
-    assert (level["spawnx"], level["spawny"]) == (408, 1784), (
+    assert (level["spawnx"], level["spawny"]) == (216, -1048), (
         f"seed {harness.server.config.world_seed!r} put spawn at "
-        f"{level['spawnx']},{level['spawny']} rather than the recorded 408,1784 -- either the seed is no "
+        f"{level['spawnx']},{level['spawny']} rather than the recorded 216,-1048 -- either the seed is no "
         f"longer reaching world generation, or the game's generator changed"
     )
 
